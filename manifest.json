@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "The Truth Lens",
+  "version": "2.0",
+  "description": "Reveals corporate sponsors and flight log connections for public figures.",
+  "permissions": ["activeTab", "scripting"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["truth_db.js", "content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

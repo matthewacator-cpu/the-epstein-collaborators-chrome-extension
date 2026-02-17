@@ -1,0 +1,154 @@
+/* --- TRUTH LENS STYLES --- */
+
+/* Wrapper */
+.truth-wrapper {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    z-index: 1000;
+}
+
+/* Layer 1: Corporate Sponsors (Bottom Bar) */
+.truth-corp-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.9); /* Darker */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 2px solid #fff;
+    padding: 0 5px;
+    z-index: 1002;
+    overflow: hidden;
+}
+
+.truth-corp-logo {
+    height: 30px;
+    max-width: 60px;
+    object-fit: contain;
+    margin: 0 2px;
+    filter: drop-shadow(0px 0px 2px #fff);
+}
+
+/* "SOLD" Tag */
+.truth-tag-sold {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    background: red;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 3px 0 0 0;
+    font-family: Impact, sans-serif;
+    letter-spacing: 1px;
+    transform: rotate(-10deg);
+}
+
+/* Layer 2: Epstein Flight Logs (Top Right Warning) */
+.truth-epstein-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff4444; /* Alert Red */
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: help; /* Change cursor */
+    z-index: 1003;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    border: 1px solid white;
+    animation: pulse-red 2s infinite;
+}
+
+.truth-icon {
+    font-size: 14px;
+    margin-right: 4px;
+}
+
+/* DOSSIER TOOLTIP (Hidden by default) */
+.truth-dossier {
+    display: none; /* Hidden */
+    position: absolute;
+    top: 110%; /* Below the badge */
+    right: 0;
+    width: 250px;
+    background: #1a1a1a;
+    color: #eee;
+    border: 1px solid #ff4444;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    z-index: 1005;
+    text-align: left;
+}
+
+/* Show on Hover */
+.truth-epstein-badge:hover .truth-dossier {
+    display: block;
+}
+
+.truth-dossier-header {
+    font-weight: bold;
+    color: #ff4444;
+    text-align: center;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #444;
+}
+
+.truth-dossier-summary {
+    font-style: italic;
+    margin-bottom: 3px;
+}
+
+.truth-dossier-count {
+    color: #aaa;
+}
+
+.truth-divider {
+    border: 0;
+    border-top: 1px dashed #555;
+    margin: 5px 0;
+}
+
+.truth-evidence-item {
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.truth-ev-label {
+    color: #888;
+    font-weight: bold;
+}
+
+.truth-ev-link {
+    color: #4da6ff;
+    text-decoration: none;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.truth-ev-link:hover {
+    text-decoration: underline;
+    color: #80bfff;
+}
+
+/* Animation */
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+}
