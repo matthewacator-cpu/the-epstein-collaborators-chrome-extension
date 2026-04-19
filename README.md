@@ -1,10 +1,10 @@
-# The Truth Lens
+# The Epstein Collaborators Chrome Extension
 
-Browser extension that overlays public-interest context for public figures using locally packaged donor and flight-log data.
+Chrome extension that overlays public-interest context for public figures using locally packaged donor and flight-log data.
 
 ## Overview
 
-The Truth Lens scans article and social-media pages for recognized public figures, then adds visual overlays that surface:
+The Epstein Collaborators Chrome Extension scans article and social-media pages for recognized public figures, then adds visual overlays that surface:
 
 - major corporate sponsor context
 - related flight-log or case-reference metadata
@@ -52,7 +52,7 @@ This repository presents overlays based on aggregated public records. It is inte
 
 ## Status
 
-The Truth Lens is a working prototype. It is strong as a proof of concept and portfolio piece for browser-side annotation, contextual overlays, and public-record UX, with room to expand its dataset coverage, validation tooling, and screenshot documentation.
+The Epstein Collaborators Chrome Extension is a working prototype. It is strong as a proof of concept and portfolio piece for browser-side annotation, contextual overlays, and public-record UX, with room to expand its dataset coverage, validation tooling, and screenshot documentation.
 
 ## License
 
