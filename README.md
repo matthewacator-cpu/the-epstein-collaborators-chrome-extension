@@ -1,43 +1,58 @@
-# 👁️ The Truth Lens (Browser Extension)
+# The Truth Lens
 
-**See the invisible strings attached to every politician.**
+Browser extension that overlays public-interest context for public figures using locally packaged donor and flight-log data.
 
-This browser extension reveals two layers of reality that the news won't show you:
-1.  **💰 The Corporate Layer:** Who owns them? (Top 3 Donors/Industries)
-2.  **✈️ The Epstein Layer:** Who flew with him? (Flight Logs, Black Book, Court Docs)
+## Overview
+
+The Truth Lens scans article and social-media pages for recognized public figures, then adds visual overlays that surface:
+
+- major corporate sponsor context
+- related flight-log or case-reference metadata
+- quick-access evidence links in a hoverable dossier
+
+The goal is to make public reporting easier to inspect in real time, directly from the page you are already reading.
 
 ## Features
 
-*   **Real-Time Context:** Automatically scans news articles and social media for politician names and faces.
-*   **"NASCAR" Branding:** Slaps corporate logos on their suits like race car drivers.
-*   **The Black Badge:** Adds a red warning badge to anyone found in the Epstein Flight Logs or associated court documents.
-*   **Dossier Mode:** Hover over the badge to see the exact evidence (Flight dates, court case numbers, direct links to source PDFs).
+- Detects recognized names from surrounding page context.
+- Adds sponsor logos directly onto matched images.
+- Displays warning badges for records with linked flight-log or document references.
+- Shows supporting evidence and source links in an on-page tooltip.
+- Ships as a lightweight Manifest V3 extension with local assets and local data.
 
-## Screenshots
+## How It Works
 
-*(Add screenshots here)*
+- `content.js` scans page images and nearby text for candidate matches.
+- `truth_db.js` provides the local lookup dataset used for overlays.
+- `styles.css` renders sponsor bars, badges, and dossier panels.
+- `assets/` contains the image assets used in the visual treatment.
+- `build_db.py` supports dataset generation and maintenance.
 
-## How to Install (Developer Mode)
+## Installation
 
-1.  **Download** or Clone this repository.
-2.  Open Chrome/Brave and go to `chrome://extensions`.
-3.  Enable **Developer Mode** (top right toggle).
-4.  Click **Load Unpacked**.
-5.  Select the folder containing `manifest.json`.
+1. Clone or download this repository.
+2. Open a Chromium-based browser and go to `chrome://extensions`.
+3. Enable `Developer mode`.
+4. Click `Load unpacked`.
+5. Select the repository folder containing `manifest.json`.
 
-## The Database
+## Data Sources
 
-We use public data from **OpenSecrets** (for donors) and **DocumentCloud/CourtListener** (for Epstein connections).
+This project is designed around public-source aggregation. The current README references data derived from sources such as:
 
-**Current Coverage:**
-*   **Leadership:** Biden, Harris, Trump, Vance
-*   **Senate:** McConnell, Schumer, Cruz, Sanders, Warren, etc.
-*   **House:** Pelosi, McCarthy, AOC, MTG, Gaetz
-*   **The List:** Bill Clinton, Prince Andrew, Bill Gates, Kevin Spacey, and more.
+- OpenSecrets
+- CourtListener
+- DocumentCloud
 
-## Disclaimer
+If you expand the dataset, document new sources and validation steps clearly so claims remain auditable.
 
-This tool aggregates publicly available data. It is for educational purposes only.
+## Responsible Use
+
+This repository presents overlays based on aggregated public records. It is intended for research, commentary, and transparency-oriented experimentation. Anyone using or extending it should verify the underlying records and present evidence with care.
+
+## Status
+
+The Truth Lens is a working prototype. It is strong as a proof of concept and portfolio piece for browser-side annotation, contextual overlays, and public-record UX, with room to expand its dataset coverage, validation tooling, and screenshot documentation.
 
 ## License
 
