@@ -1,215 +1,451 @@
 import json
-import time
+from pathlib import Path
 
-# --- MOCK DATA SOURCE FOR DEMONSTRATION (Real scraping would take longer) ---
-# In a real deployment, we would scrape https://www.opensecrets.org/members-of-congress
 
-# Format: Name -> { sponsors: [ (Name, AssetName) ], epstein: { ... } }
-# I will fill this with REAL public data for the top 30 most famous politicians.
+REVIEWED_ON = "2026-04-20"
+GENERIC_DONOR_SUMMARY = "Top donor-sector context in the current prototype dataset."
+RECORD_NOTE = "Review the linked source packet before drawing broader conclusions."
 
 DATABASE = {
-    # --- LEADERSHIP ---
     "Joe Biden": {
-        "sponsors": [("Securities & Investment", "generic_money.png"), ("Lawyers/Law Firms", "generic_money.png"), ("Real Estate", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Securities & Investment", "generic_money.png"),
+            ("Lawyers/Law Firms", "generic_money.png"),
+            ("Real Estate", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Kamala Harris": {
-        "sponsors": [("Lawyers/Law Firms", "generic_money.png"), ("TV/Movies/Music", "generic_money.png"), ("Securities & Investment", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Lawyers/Law Firms", "generic_money.png"),
+            ("TV/Movies/Music", "generic_money.png"),
+            ("Securities & Investment", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Donald Trump": {
-        "sponsors": [("Real Estate", "generic_money.png"), ("Casinos", "generic_money.png"), ("Small Individual Donors", "generic_money.png")],
-        "epstein": {
-            "type": "social", "icon": "📸", "count": "Many", "summary": "Social circle & flight (1997)",
-            "evidence": [
-                {"label": "Flight Log", "val": "Palm Beach to NY (1997)", "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"},
-                {"label": "Black Book", "val": "14 Phone Numbers", "link": "https://epsteinsblackbook.com/names/donald-trump"}
-            ]
-        }
+        "donor_sectors": [
+            ("Real Estate", "generic_money.png"),
+            ("Casinos", "generic_money.png"),
+            ("Small Individual Donors", "generic_money.png"),
+        ],
+        "records": [
+            {
+                "label": "Social-circle references",
+                "category": "Public reporting",
+                "icon": "📸",
+                "summary": "Social-circle references and a reported 1997 flight appear in public-source materials.",
+                "source_tier": "Mixed sources",
+                "confidence": "reported",
+                "dispute_note": "Association or inclusion in a contact list does not by itself establish wrongdoing.",
+                "evidence": [
+                    {
+                        "label": "Flight Log",
+                        "val": "Palm Beach to NY (1997)",
+                        "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell",
+                    },
+                    {
+                        "label": "Black Book",
+                        "val": "14 Phone Numbers",
+                        "link": "https://epsteinsblackbook.com/names/donald-trump",
+                    },
+                ],
+            }
+        ],
     },
     "J.D. Vance": {
-        "sponsors": [("Peter Thiel / Tech", "generic_money.png"), ("Oil & Gas", "generic_money.png"), ("Securities & Investment", "generic_money.png")],
-        "epstein": None
+        "aliases": ["JD Vance"],
+        "donor_sectors": [
+            ("Peter Thiel / Tech", "generic_money.png"),
+            ("Oil & Gas", "generic_money.png"),
+            ("Securities & Investment", "generic_money.png"),
+        ],
+        "records": [],
     },
-
-    # --- SENATE ---
     "Mitch McConnell": {
-        "sponsors": [("Blackstone", "blackstone.png"), ("Citigroup", "citigroup.png"), ("Peabody Energy", "peabody_energy.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Blackstone", "blackstone.png"),
+            ("Citigroup", "citigroup.png"),
+            ("Peabody Energy", "peabody_energy.png"),
+        ],
+        "records": [],
     },
     "Chuck Schumer": {
-        "sponsors": [("Goldman Sachs", "goldman_sachs.png"), ("BlackRock", "blackrock.png"), ("Lockheed Martin", "lockheed_martin.png")],
-        "epstein": {
-             "type": "donor", "icon": "💰", "count": "$$$", "summary": "Received Donations",
-             "evidence": [{"label": "Donation", "val": "Epstein donated to Schumer", "link": "https://www.opensecrets.org"}]
-        }
+        "donor_sectors": [
+            ("Goldman Sachs", "goldman_sachs.png"),
+            ("BlackRock", "blackrock.png"),
+            ("Lockheed Martin", "lockheed_martin.png"),
+        ],
+        "records": [],
     },
     "Ted Cruz": {
-         "sponsors": [("Oil & Gas", "valero.png"), ("Club for Growth", "club_for_growth.png"), ("Koch Industries", "koch_industries.png")],
-         "epstein": None
+        "donor_sectors": [
+            ("Oil & Gas", "valero.png"),
+            ("Club for Growth", "club_for_growth.png"),
+            ("Koch Industries", "koch_industries.png"),
+        ],
+        "records": [],
     },
     "Bernie Sanders": {
-        "sponsors": [("Education", "generic_money.png"), ("Unions", "generic_money.png"), ("Retired", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Education", "generic_money.png"),
+            ("Unions", "generic_money.png"),
+            ("Retired", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Lindsey Graham": {
-        "sponsors": [("Defense Aerospace", "lockheed_martin.png"), ("Funds", "generic_money.png"), ("Lawyers", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Defense Aerospace", "lockheed_martin.png"),
+            ("Funds", "generic_money.png"),
+            ("Lawyers", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Mitt Romney": {
-        "sponsors": [("Securities/Investment", "blackstone.png"), ("Bain Capital", "generic_money.png"), ("Real Estate", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Securities/Investment", "blackstone.png"),
+            ("Bain Capital", "generic_money.png"),
+            ("Real Estate", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Elizabeth Warren": {
-        "sponsors": [("Education", "generic_money.png"), ("Lawyers", "generic_money.png"), ("Emily's List", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Education", "generic_money.png"),
+            ("Lawyers", "generic_money.png"),
+            ("Emily's List", "generic_money.png"),
+        ],
+        "records": [],
     },
-    
-    # --- HOUSE ---
     "Nancy Pelosi": {
-        "sponsors": [("Nvidia", "nvidia.png"), ("Alphabet", "alphabet.png"), ("Visa", "visa.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Nvidia", "nvidia.png"),
+            ("Alphabet", "alphabet.png"),
+            ("Visa", "visa.png"),
+        ],
+        "records": [],
     },
     "Kevin McCarthy": {
-        "sponsors": [("Oil & Gas", "generic_money.png"), ("Insurance", "generic_money.png"), ("Real Estate", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Oil & Gas", "generic_money.png"),
+            ("Insurance", "generic_money.png"),
+            ("Real Estate", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Alexandria Ocasio-Cortez": {
-        "sponsors": [("Small Donors", "generic_money.png"), ("Education", "generic_money.png"), ("Internet", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Small Donors", "generic_money.png"),
+            ("Education", "generic_money.png"),
+            ("Internet", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Marjorie Taylor Greene": {
-        "sponsors": [("Retired", "generic_money.png"), ("Republican/Conservative", "generic_money.png"), ("Construction", "generic_money.png")],
-        "epstein": None
+        "donor_sectors": [
+            ("Retired", "generic_money.png"),
+            ("Republican/Conservative", "generic_money.png"),
+            ("Construction", "generic_money.png"),
+        ],
+        "records": [],
     },
     "Matt Gaetz": {
-        "sponsors": [("Real Estate", "generic_money.png"), ("Auto Dealers", "generic_money.png"), ("Health", "generic_money.png")],
-        "epstein": None # Investigated for trafficking, but not strictly Epstein related in public docs
+        "donor_sectors": [
+            ("Real Estate", "generic_money.png"),
+            ("Auto Dealers", "generic_money.png"),
+            ("Health", "generic_money.png"),
+        ],
+        "records": [],
     },
-
-    # --- THE EPSTEIN LIST (Non-Politicians) ---
     "Bill Clinton": {
-        "sponsors": [],
-        "epstein": {
-            "type": "flight", "icon": "✈️", "count": "26+", "summary": "Frequent flyer on 'Lolita Express'",
-            "evidence": [
-                {"label": "Flight Logs", "val": "26 Trips (2001-2003)", "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"},
-                {"label": "Quote", "val": "\"Known Jeff for 15 years\"", "link": "https://nymag.com/nymetro/news/people/n_7912/"}
-            ]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Flight-log references",
+                "category": "Primary document",
+                "icon": "✈️",
+                "summary": "Public reporting cites multiple Epstein flight-log entries involving Clinton.",
+                "source_tier": "Primary source",
+                "confidence": "documented",
+                "dispute_note": "Flight-log appearance alone does not establish criminal conduct.",
+                "evidence": [
+                    {
+                        "label": "Flight Logs",
+                        "val": "26 Trips (2001-2003)",
+                        "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell",
+                    },
+                    {
+                        "label": "Quote",
+                        "val": "\"Known Jeff for 15 years\"",
+                        "link": "https://nymag.com/nymetro/news/people/n_7912/",
+                    },
+                ],
+            }
+        ],
     },
     "Prince Andrew": {
-        "sponsors": [],
-        "epstein": {
-            "type": "court", "icon": "⚖️", "count": "Defendant", "summary": "Settled Giuffre Case",
-            "evidence": [
-                {"label": "Lawsuit", "val": "Giuffre v. Prince Andrew", "link": "https://www.courtlistener.com/docket/6082210/giuffre-v-prince-andrew/"},
-                {"label": "Photo", "val": "Inside Maxwell's Home", "link": "https://www.bbc.com/news/uk-58435132"}
-            ]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Civil case context",
+                "category": "Court record",
+                "icon": "⚖️",
+                "summary": "Public court materials and reporting document the Giuffre case and settlement.",
+                "source_tier": "Primary source",
+                "confidence": "documented",
+                "evidence": [
+                    {
+                        "label": "Lawsuit",
+                        "val": "Giuffre v. Prince Andrew",
+                        "link": "https://www.courtlistener.com/docket/6082210/giuffre-v-prince-andrew/",
+                    },
+                    {
+                        "label": "Photo",
+                        "val": "Inside Maxwell's Home",
+                        "link": "https://www.bbc.com/news/uk-58435132",
+                    },
+                ],
+            }
+        ],
     },
     "Bill Gates": {
-        "sponsors": [("Microsoft", "microsoft.png")],
-        "epstein": {
-            "type": "meeting", "icon": "🤝", "count": "Multiple", "summary": "Post-Conviction Meetings",
-            "evidence": [
-                {"label": "NYT Report", "val": "Meetings in 2011, 2013", "link": "https://www.nytimes.com/2019/10/12/business/jeffrey-epstein-bill-gates.html"},
-                {"label": "Flight", "val": "Teterboro to Palm Beach", "link": "https://www.dailymail.co.uk/news/article-7350469/Bill-Gates-flew-Jeffrey-Epsteins-Lolita-Express-2013-years-pedophile-jailed.html"}
-            ]
-        }
+        "donor_sectors": [("Microsoft", "generic_money.png")],
+        "records": [
+            {
+                "label": "Meeting reporting",
+                "category": "Secondary reporting",
+                "icon": "🤝",
+                "summary": "Reporting describes multiple meetings with Epstein after his conviction.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "The presence of meetings does not, by itself, establish participation in Epstein's crimes.",
+                "evidence": [
+                    {
+                        "label": "NYT Report",
+                        "val": "Meetings in 2011, 2013",
+                        "link": "https://www.nytimes.com/2019/10/12/business/jeffrey-epstein-bill-gates.html",
+                    },
+                    {
+                        "label": "Flight Reporting",
+                        "val": "Teterboro to Palm Beach",
+                        "link": "https://www.dailymail.co.uk/news/article-7350469/Bill-Gates-flew-Jeffrey-Epsteins-Lolita-Express-2013-years-pedophile-jailed.html",
+                    },
+                ],
+            }
+        ],
     },
     "Ehud Barak": {
-        "sponsors": [],
-        "epstein": {
-            "type": "visitor", "icon": "🏠", "count": "Frequent", "summary": "Visited Epstein's NY Mansion",
-            "evidence": [{"label": "Photos", "val": "Entering Mansion (2016)", "link": "https://www.dailymail.co.uk/news/article-7250009/Ehud-Barak-hiding-face-entering-Jeffrey-Epsteins-mansion.html"}]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Mansion-visit reporting",
+                "category": "Photo reporting",
+                "icon": "🏠",
+                "summary": "Published reporting includes photos described as visits to Epstein's mansion.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "Published photos and reporting still require contextual reading.",
+                "evidence": [
+                    {
+                        "label": "Photos",
+                        "val": "Entering Mansion (2016)",
+                        "link": "https://www.dailymail.co.uk/news/article-7250009/Ehud-Barak-hiding-face-entering-Jeffrey-Epsteins-mansion.html",
+                    }
+                ],
+            }
+        ],
     },
     "Alan Dershowitz": {
-        "sponsors": [],
-        "epstein": {
-             "type": "lawyer", "icon": "📜", "count": "Defense", "summary": "Epstein's Lawyer & Accused",
-             "evidence": [{"label": "Court", "val": "Negotiated Non-Prosecution", "link": "https://www.miamiherald.com/news/local/crime/article219494960.html"}]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Legal representation",
+                "category": "Legal context",
+                "icon": "📜",
+                "summary": "Public reporting and case materials document his legal representation of Epstein.",
+                "source_tier": "Secondary reporting",
+                "confidence": "documented",
+                "dispute_note": "The public allegations tied to this reporting were disputed.",
+                "evidence": [
+                    {
+                        "label": "Court Context",
+                        "val": "Negotiated Non-Prosecution",
+                        "link": "https://www.miamiherald.com/news/local/crime/article219494960.html",
+                    }
+                ],
+            }
+        ],
     },
     "Kevin Spacey": {
-        "sponsors": [],
-        "epstein": {
-            "type": "flight", "icon": "✈️", "count": "Trip", "summary": "Africa Trip (2002)",
-            "evidence": [{"label": "Flight Log", "val": "Africa Tour w/ Clinton", "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"}]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Flight-log reporting",
+                "category": "Secondary reporting",
+                "icon": "✈️",
+                "summary": "Coverage tied him to an Africa trip discussed in Epstein flight-log reporting.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "Reporting on shared travel should not be treated as proof of criminal conduct.",
+                "evidence": [
+                    {
+                        "label": "Flight Log",
+                        "val": "Africa Tour w/ Clinton",
+                        "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321",
+                    }
+                ],
+            }
+        ],
     },
     "Chris Tucker": {
-        "sponsors": [],
-        "epstein": {
-             "type": "flight", "icon": "✈️", "count": "Trip", "summary": "Africa Trip (2002)",
-             "evidence": [{"label": "Flight Log", "val": "Africa Tour w/ Clinton", "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"}]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Flight-log reporting",
+                "category": "Secondary reporting",
+                "icon": "✈️",
+                "summary": "Coverage tied him to an Africa trip discussed in Epstein flight-log reporting.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "Reporting on shared travel should not be treated as proof of criminal conduct.",
+                "evidence": [
+                    {
+                        "label": "Flight Log",
+                        "val": "Africa Tour w/ Clinton",
+                        "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321",
+                    }
+                ],
+            }
+        ],
     },
     "Larry Summers": {
-        "sponsors": [],
-        "epstein": {
-            "type": "associate", "icon": "🤝", "count": "Close", "summary": "Harvard Connection",
-            "evidence": [{"label": "Funding", "val": "Epstein funded Harvard work", "link": "https://www.thecrimson.com/article/2003/6/5/summers-defends-funding-from-donor-university/"}]
-        }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Funding context",
+                "category": "Institutional reporting",
+                "icon": "🤝",
+                "summary": "Public reporting covers Epstein funding and Harvard-related context.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "Institutional funding context still needs careful reading and timeline review.",
+                "evidence": [
+                    {
+                        "label": "Funding",
+                        "val": "Epstein funded Harvard work",
+                        "link": "https://www.thecrimson.com/article/2003/6/5/summers-defends-funding-from-donor-university/",
+                    }
+                ],
+            }
+        ],
     },
     "Woody Allen": {
-        "sponsors": [],
-        "epstein": {
-            "type": "social", "icon": "🍷", "count": "Dinner", "summary": "Dinner at Mansion (2010)",
-            "evidence": [{"label": "Calendar", "val": "Scheduled Dinner", "link": "https://www.nytimes.com/2019/08/29/nyregion/jeffrey-epstein-social-contacts.html"}]
-        }
-    }
+        "donor_sectors": [],
+        "records": [
+            {
+                "label": "Calendar reporting",
+                "category": "Secondary reporting",
+                "icon": "🍷",
+                "summary": "News reporting described calendar entries and social contact references.",
+                "source_tier": "Secondary reporting",
+                "confidence": "reported",
+                "dispute_note": "Calendar or contact references alone do not establish wrongdoing.",
+                "evidence": [
+                    {
+                        "label": "Calendar",
+                        "val": "Scheduled Dinner",
+                        "link": "https://www.nytimes.com/2019/08/29/nyregion/jeffrey-epstein-social-contacts.html",
+                    }
+                ],
+            }
+        ],
+    },
 }
 
-# --- GENERATOR ---
+TITLE_ALIASES = {
+    "Joe Biden": ["president biden"],
+    "Donald Trump": ["president trump"],
+    "Bill Clinton": ["president clinton"],
+    "Mitch McConnell": ["senator mcconnell"],
+    "Chuck Schumer": ["senator schumer"],
+    "Ted Cruz": ["senator cruz"],
+}
+
+
+def build_names(name, data):
+    names = [name.lower()]
+    names.extend(TITLE_ALIASES.get(name, []))
+    names.extend(alias.lower() for alias in data.get("aliases", []))
+    return sorted(set(names), key=len, reverse=True)
+
+
+def build_overview(name, data):
+    donor_count = len(data["donor_sectors"])
+    record_count = len(data["records"])
+    if donor_count and record_count:
+        return (
+            f"{name} is included in the prototype memory index with donor-sector context "
+            "and linked public-record references."
+        )
+    if donor_count:
+        return f"{name} is included in the prototype donor-context index."
+    if record_count:
+        return f"{name} is included in the prototype public-record context index."
+    return f"{name} is included in the prototype memory index."
+
+
+def build_donor_sectors(data):
+    sectors = []
+    for company, logo in data["donor_sectors"]:
+        sectors.append({
+            "name": company,
+            "logo": logo,
+            "amount": "Top sector",
+        })
+    return sectors
+
+
+def build_records(data):
+    records = []
+    for record in data["records"]:
+        records.append({
+            "label": record["label"],
+            "category": record["category"],
+            "icon": record.get("icon", "•"),
+            "summary": record["summary"],
+            "sourceTier": record["source_tier"],
+            "confidence": record["confidence"],
+            "reviewedOn": record.get("reviewed_on", REVIEWED_ON),
+            "disputeNote": record.get("dispute_note"),
+            "evidence": record["evidence"],
+        })
+    return records
+
 
 def generate_js():
-    js_output = "const TRUTH_DB = {\n"
-    
+    output = {}
     for name, data in DATABASE.items():
-        # Create variations of the name for better matching
-        # "Joe Biden" -> ["joe biden", "biden", "president biden"]
-        names = [name.lower()]
-        parts = name.split()
-        if len(parts) > 1:
-            names.append(parts[-1].lower()) # Last name
-            
-        # Add titles
-        if "Biden" in name or "Trump" in name or "Clinton" in name:
-            names.append("president " + parts[-1].lower())
-        if "McConnell" in name or "Schumer" in name or "Cruz" in name:
-            names.append("senator " + parts[-1].lower())
-            
-        # Format Corporate
-        corporate = []
-        if data["sponsors"]:
-            for company, logo in data["sponsors"]:
-                corporate.append({
-                    "name": company, 
-                    "logo": logo, 
-                    "amount": "Top Donor"
-                })
-        
-        # Format Epstein
-        epstein_json = "null"
-        if data["epstein"]:
-            epstein_json = json.dumps(data["epstein"])
-
-        # Write Block
+        donor_sectors = build_donor_sectors(data)
+        records = build_records(data)
         key = name.lower().replace(" ", "_").replace(".", "")
-        js_output += f'  "{key}": {{\n'
-        js_output += f'    names: {json.dumps(names)},\n'
-        js_output += f'    corporate: {json.dumps(corporate)},\n'
-        js_output += f'    epstein: {epstein_json}\n'
-        js_output += f'  }},\n'
 
-    js_output += "};\n"
-    
-    with open("downloads/bought-browser/truth_db.js", "w") as f:
-        f.write(js_output)
-    
-    print(f"Generated truth_db.js with {len(DATABASE)} entries.")
+        output[key] = {
+            "displayName": name,
+            "names": build_names(name, data),
+            "overview": build_overview(name, data),
+            "reviewedOn": REVIEWED_ON,
+            "donorSummary": GENERIC_DONOR_SUMMARY if donor_sectors else None,
+            "notes": [RECORD_NOTE] if records else [],
+            "donorSectors": donor_sectors,
+            "records": records,
+        }
+
+    js_output = "const TRUTH_DB = " + json.dumps(output, ensure_ascii=False, indent=2) + ";\n"
+    output_path = Path(__file__).with_name("truth_db.js")
+    output_path.write_text(js_output, encoding="utf-8")
+    print(f"Generated truth_db.js with {len(output)} entries.")
+
 
 if __name__ == "__main__":
     generate_js()

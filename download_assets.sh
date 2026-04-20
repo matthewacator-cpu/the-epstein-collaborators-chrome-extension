@@ -1,13 +1,33 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+
 mkdir -p assets
 
-# Function to download a logo
 download_logo() {
-    echo "Downloading $2..."
-    curl -L -s -o "assets/$1" "$2"
+    local filename="$1"
+    local url="$2"
+    local target="assets/${filename}"
+    local tmp="${target}.tmp"
+
+    printf 'Downloading %s...\n' "$filename"
+    curl \
+        --fail \
+        --location \
+        --silent \
+        --show-error \
+        --user-agent "truth-lens-asset-refresh/2.1 (+https://github.com/matthewacator-cpu/the-epstein-collaborators-chrome-extension)" \
+        --output "$tmp" \
+        "$url"
+
+    if ! file "$tmp" | grep -q "PNG image data"; then
+        printf 'Refusing to replace %s: downloaded file is not a PNG.\n' "$filename" >&2
+        rm -f "$tmp"
+        return 1
+    fi
+
+    mv "$tmp" "$target"
 }
 
-# Real URLs for the logos (sourced from Wikimedia/transparent sources)
 download_logo "blackstone.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Blackstone_Logo.svg/1200px-Blackstone_Logo.svg.png"
 download_logo "citigroup.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Citigroup_logo.svg/1200px-Citigroup_logo.svg.png"
 download_logo "peabody_energy.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Peabody_Energy_Logo.svg/1200px-Peabody_Energy_Logo.svg.png"
@@ -24,4 +44,4 @@ download_logo "firstenergy.png" "https://upload.wikimedia.org/wikipedia/commons/
 download_logo "dominion_energy.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Dominion_Energy_logo.svg/1200px-Dominion_Energy_logo.svg.png"
 download_logo "duke_energy.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Duke_Energy_logo.svg/1200px-Duke_Energy_logo.svg.png"
 
-echo "All logos downloaded to bought-browser/assets/"
+printf 'Logo assets downloaded and validated.\n'
