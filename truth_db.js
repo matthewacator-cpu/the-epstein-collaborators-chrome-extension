@@ -1,127 +1,791 @@
 const TRUTH_DB = {
   "joe_biden": {
-    names: ["joe biden", "biden", "president biden"],
-    corporate: [{"name": "Securities & Investment", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Lawyers/Law Firms", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Real Estate", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Joe Biden",
+    "names": [
+      "president biden",
+      "joe biden"
+    ],
+    "overview": "Joe Biden is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Securities & Investment",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Lawyers/Law Firms",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Real Estate",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "kamala_harris": {
-    names: ["kamala harris", "harris"],
-    corporate: [{"name": "Lawyers/Law Firms", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "TV/Movies/Music", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Securities & Investment", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Kamala Harris",
+    "names": [
+      "kamala harris"
+    ],
+    "overview": "Kamala Harris is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Lawyers/Law Firms",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "TV/Movies/Music",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Securities & Investment",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "donald_trump": {
-    names: ["donald trump", "trump", "president trump"],
-    corporate: [{"name": "Real Estate", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Casinos", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Small Individual Donors", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: {"type": "social", "icon": "\ud83d\udcf8", "count": "Many", "summary": "Social circle & flight (1997)", "evidence": [{"label": "Flight Log", "val": "Palm Beach to NY (1997)", "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"}, {"label": "Black Book", "val": "14 Phone Numbers", "link": "https://epsteinsblackbook.com/names/donald-trump"}]}
+    "displayName": "Donald Trump",
+    "names": [
+      "president trump",
+      "donald trump"
+    ],
+    "overview": "Donald Trump is included in the prototype memory index with donor-sector context and linked public-record references.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [
+      {
+        "name": "Real Estate",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Casinos",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Small Individual Donors",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": [
+      {
+        "label": "Social-circle references",
+        "category": "Public reporting",
+        "icon": "📸",
+        "summary": "Social-circle references and a reported 1997 flight appear in public-source materials.",
+        "sourceTier": "Mixed sources",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Association or inclusion in a contact list does not by itself establish wrongdoing.",
+        "evidence": [
+          {
+            "label": "Flight Log",
+            "val": "Palm Beach to NY (1997)",
+            "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"
+          },
+          {
+            "label": "Black Book",
+            "val": "14 Phone Numbers",
+            "link": "https://epsteinsblackbook.com/names/donald-trump"
+          }
+        ]
+      }
+    ]
   },
   "jd_vance": {
-    names: ["j.d. vance", "vance"],
-    corporate: [{"name": "Peter Thiel / Tech", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Oil & Gas", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Securities & Investment", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "J.D. Vance",
+    "names": [
+      "j.d. vance",
+      "jd vance"
+    ],
+    "overview": "J.D. Vance is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Peter Thiel / Tech",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Oil & Gas",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Securities & Investment",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "mitch_mcconnell": {
-    names: ["mitch mcconnell", "mcconnell", "senator mcconnell"],
-    corporate: [{"name": "Blackstone", "logo": "blackstone.png", "amount": "Top Donor"}, {"name": "Citigroup", "logo": "citigroup.png", "amount": "Top Donor"}, {"name": "Peabody Energy", "logo": "peabody_energy.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Mitch McConnell",
+    "names": [
+      "senator mcconnell",
+      "mitch mcconnell"
+    ],
+    "overview": "Mitch McConnell is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Blackstone",
+        "logo": "blackstone.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Citigroup",
+        "logo": "citigroup.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Peabody Energy",
+        "logo": "peabody_energy.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "chuck_schumer": {
-    names: ["chuck schumer", "schumer", "senator schumer"],
-    corporate: [{"name": "Goldman Sachs", "logo": "goldman_sachs.png", "amount": "Top Donor"}, {"name": "BlackRock", "logo": "blackrock.png", "amount": "Top Donor"}, {"name": "Lockheed Martin", "logo": "lockheed_martin.png", "amount": "Top Donor"}],
-    epstein: {"type": "donor", "icon": "\ud83d\udcb0", "count": "$$$", "summary": "Received Donations", "evidence": [{"label": "Donation", "val": "Epstein donated to Schumer", "link": "https://www.opensecrets.org"}]}
+    "displayName": "Chuck Schumer",
+    "names": [
+      "senator schumer",
+      "chuck schumer"
+    ],
+    "overview": "Chuck Schumer is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Goldman Sachs",
+        "logo": "goldman_sachs.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "BlackRock",
+        "logo": "blackrock.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Lockheed Martin",
+        "logo": "lockheed_martin.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "ted_cruz": {
-    names: ["ted cruz", "cruz", "senator cruz"],
-    corporate: [{"name": "Oil & Gas", "logo": "valero.png", "amount": "Top Donor"}, {"name": "Club for Growth", "logo": "club_for_growth.png", "amount": "Top Donor"}, {"name": "Koch Industries", "logo": "koch_industries.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Ted Cruz",
+    "names": [
+      "senator cruz",
+      "ted cruz"
+    ],
+    "overview": "Ted Cruz is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Oil & Gas",
+        "logo": "valero.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Club for Growth",
+        "logo": "club_for_growth.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Koch Industries",
+        "logo": "koch_industries.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "bernie_sanders": {
-    names: ["bernie sanders", "sanders"],
-    corporate: [{"name": "Education", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Unions", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Retired", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Bernie Sanders",
+    "names": [
+      "bernie sanders"
+    ],
+    "overview": "Bernie Sanders is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Education",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Unions",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Retired",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "lindsey_graham": {
-    names: ["lindsey graham", "graham"],
-    corporate: [{"name": "Defense Aerospace", "logo": "lockheed_martin.png", "amount": "Top Donor"}, {"name": "Funds", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Lawyers", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Lindsey Graham",
+    "names": [
+      "lindsey graham"
+    ],
+    "overview": "Lindsey Graham is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Defense Aerospace",
+        "logo": "lockheed_martin.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Funds",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Lawyers",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "mitt_romney": {
-    names: ["mitt romney", "romney"],
-    corporate: [{"name": "Securities/Investment", "logo": "blackstone.png", "amount": "Top Donor"}, {"name": "Bain Capital", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Real Estate", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Mitt Romney",
+    "names": [
+      "mitt romney"
+    ],
+    "overview": "Mitt Romney is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Securities/Investment",
+        "logo": "blackstone.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Bain Capital",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Real Estate",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "elizabeth_warren": {
-    names: ["elizabeth warren", "warren"],
-    corporate: [{"name": "Education", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Lawyers", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Emily's List", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Elizabeth Warren",
+    "names": [
+      "elizabeth warren"
+    ],
+    "overview": "Elizabeth Warren is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Education",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Lawyers",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Emily's List",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "nancy_pelosi": {
-    names: ["nancy pelosi", "pelosi"],
-    corporate: [{"name": "Nvidia", "logo": "nvidia.png", "amount": "Top Donor"}, {"name": "Alphabet", "logo": "alphabet.png", "amount": "Top Donor"}, {"name": "Visa", "logo": "visa.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Nancy Pelosi",
+    "names": [
+      "nancy pelosi"
+    ],
+    "overview": "Nancy Pelosi is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Nvidia",
+        "logo": "nvidia.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Alphabet",
+        "logo": "alphabet.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Visa",
+        "logo": "visa.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "kevin_mccarthy": {
-    names: ["kevin mccarthy", "mccarthy"],
-    corporate: [{"name": "Oil & Gas", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Insurance", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Real Estate", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Kevin McCarthy",
+    "names": [
+      "kevin mccarthy"
+    ],
+    "overview": "Kevin McCarthy is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Oil & Gas",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Insurance",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Real Estate",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "alexandria_ocasio-cortez": {
-    names: ["alexandria ocasio-cortez", "ocasio-cortez"],
-    corporate: [{"name": "Small Donors", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Education", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Internet", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Alexandria Ocasio-Cortez",
+    "names": [
+      "alexandria ocasio-cortez"
+    ],
+    "overview": "Alexandria Ocasio-Cortez is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Small Donors",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Education",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Internet",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "marjorie_taylor_greene": {
-    names: ["marjorie taylor greene", "greene"],
-    corporate: [{"name": "Retired", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Republican/Conservative", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Construction", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Marjorie Taylor Greene",
+    "names": [
+      "marjorie taylor greene"
+    ],
+    "overview": "Marjorie Taylor Greene is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Retired",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Republican/Conservative",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Construction",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "matt_gaetz": {
-    names: ["matt gaetz", "gaetz"],
-    corporate: [{"name": "Real Estate", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Auto Dealers", "logo": "generic_money.png", "amount": "Top Donor"}, {"name": "Health", "logo": "generic_money.png", "amount": "Top Donor"}],
-    epstein: null
+    "displayName": "Matt Gaetz",
+    "names": [
+      "matt gaetz"
+    ],
+    "overview": "Matt Gaetz is included in the prototype donor-context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [],
+    "donorSectors": [
+      {
+        "name": "Real Estate",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Auto Dealers",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      },
+      {
+        "name": "Health",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": []
   },
   "bill_clinton": {
-    names: ["bill clinton", "clinton", "president clinton"],
-    corporate: [],
-    epstein: {"type": "flight", "icon": "\u2708\ufe0f", "count": "26+", "summary": "Frequent flyer on 'Lolita Express'", "evidence": [{"label": "Flight Logs", "val": "26 Trips (2001-2003)", "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"}, {"label": "Quote", "val": "\"Known Jeff for 15 years\"", "link": "https://nymag.com/nymetro/news/people/n_7912/"}]}
+    "displayName": "Bill Clinton",
+    "names": [
+      "president clinton",
+      "bill clinton"
+    ],
+    "overview": "Bill Clinton is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Flight-log references",
+        "category": "Primary document",
+        "icon": "✈️",
+        "summary": "Public reporting cites multiple Epstein flight-log entries involving Clinton.",
+        "sourceTier": "Primary source",
+        "confidence": "documented",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Flight-log appearance alone does not establish criminal conduct.",
+        "evidence": [
+          {
+            "label": "Flight Logs",
+            "val": "26 Trips (2001-2003)",
+            "link": "https://www.documentcloud.org/documents/21066248-epstein-flight-logs-released-in-usa-vs-maxwell"
+          },
+          {
+            "label": "Quote",
+            "val": "\"Known Jeff for 15 years\"",
+            "link": "https://nymag.com/nymetro/news/people/n_7912/"
+          }
+        ]
+      }
+    ]
   },
   "prince_andrew": {
-    names: ["prince andrew", "andrew"],
-    corporate: [],
-    epstein: {"type": "court", "icon": "\u2696\ufe0f", "count": "Defendant", "summary": "Settled Giuffre Case", "evidence": [{"label": "Lawsuit", "val": "Giuffre v. Prince Andrew", "link": "https://www.courtlistener.com/docket/6082210/giuffre-v-prince-andrew/"}, {"label": "Photo", "val": "Inside Maxwell's Home", "link": "https://www.bbc.com/news/uk-58435132"}]}
+    "displayName": "Prince Andrew",
+    "names": [
+      "prince andrew"
+    ],
+    "overview": "Prince Andrew is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Civil case context",
+        "category": "Court record",
+        "icon": "⚖️",
+        "summary": "Public court materials and reporting document the Giuffre case and settlement.",
+        "sourceTier": "Primary source",
+        "confidence": "documented",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": null,
+        "evidence": [
+          {
+            "label": "Lawsuit",
+            "val": "Giuffre v. Prince Andrew",
+            "link": "https://www.courtlistener.com/docket/6082210/giuffre-v-prince-andrew/"
+          },
+          {
+            "label": "Photo",
+            "val": "Inside Maxwell's Home",
+            "link": "https://www.bbc.com/news/uk-58435132"
+          }
+        ]
+      }
+    ]
   },
   "bill_gates": {
-    names: ["bill gates", "gates"],
-    corporate: [{"name": "Microsoft", "logo": "microsoft.png", "amount": "Top Donor"}],
-    epstein: {"type": "meeting", "icon": "\ud83e\udd1d", "count": "Multiple", "summary": "Post-Conviction Meetings", "evidence": [{"label": "NYT Report", "val": "Meetings in 2011, 2013", "link": "https://www.nytimes.com/2019/10/12/business/jeffrey-epstein-bill-gates.html"}, {"label": "Flight", "val": "Teterboro to Palm Beach", "link": "https://www.dailymail.co.uk/news/article-7350469/Bill-Gates-flew-Jeffrey-Epsteins-Lolita-Express-2013-years-pedophile-jailed.html"}]}
+    "displayName": "Bill Gates",
+    "names": [
+      "bill gates"
+    ],
+    "overview": "Bill Gates is included in the prototype memory index with donor-sector context and linked public-record references.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": "Top donor-sector context in the current prototype dataset.",
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [
+      {
+        "name": "Microsoft",
+        "logo": "generic_money.png",
+        "amount": "Top sector"
+      }
+    ],
+    "records": [
+      {
+        "label": "Meeting reporting",
+        "category": "Secondary reporting",
+        "icon": "🤝",
+        "summary": "Reporting describes multiple meetings with Epstein after his conviction.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "The presence of meetings does not, by itself, establish participation in Epstein's crimes.",
+        "evidence": [
+          {
+            "label": "NYT Report",
+            "val": "Meetings in 2011, 2013",
+            "link": "https://www.nytimes.com/2019/10/12/business/jeffrey-epstein-bill-gates.html"
+          },
+          {
+            "label": "Flight Reporting",
+            "val": "Teterboro to Palm Beach",
+            "link": "https://www.dailymail.co.uk/news/article-7350469/Bill-Gates-flew-Jeffrey-Epsteins-Lolita-Express-2013-years-pedophile-jailed.html"
+          }
+        ]
+      }
+    ]
   },
   "ehud_barak": {
-    names: ["ehud barak", "barak"],
-    corporate: [],
-    epstein: {"type": "visitor", "icon": "\ud83c\udfe0", "count": "Frequent", "summary": "Visited Epstein's NY Mansion", "evidence": [{"label": "Photos", "val": "Entering Mansion (2016)", "link": "https://www.dailymail.co.uk/news/article-7250009/Ehud-Barak-hiding-face-entering-Jeffrey-Epsteins-mansion.html"}]}
+    "displayName": "Ehud Barak",
+    "names": [
+      "ehud barak"
+    ],
+    "overview": "Ehud Barak is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Mansion-visit reporting",
+        "category": "Photo reporting",
+        "icon": "🏠",
+        "summary": "Published reporting includes photos described as visits to Epstein's mansion.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Published photos and reporting still require contextual reading.",
+        "evidence": [
+          {
+            "label": "Photos",
+            "val": "Entering Mansion (2016)",
+            "link": "https://www.dailymail.co.uk/news/article-7250009/Ehud-Barak-hiding-face-entering-Jeffrey-Epsteins-mansion.html"
+          }
+        ]
+      }
+    ]
   },
   "alan_dershowitz": {
-    names: ["alan dershowitz", "dershowitz"],
-    corporate: [],
-    epstein: {"type": "lawyer", "icon": "\ud83d\udcdc", "count": "Defense", "summary": "Epstein's Lawyer & Accused", "evidence": [{"label": "Court", "val": "Negotiated Non-Prosecution", "link": "https://www.miamiherald.com/news/local/crime/article219494960.html"}]}
+    "displayName": "Alan Dershowitz",
+    "names": [
+      "alan dershowitz"
+    ],
+    "overview": "Alan Dershowitz is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Legal representation",
+        "category": "Legal context",
+        "icon": "📜",
+        "summary": "Public reporting and case materials document his legal representation of Epstein.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "documented",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "The public allegations tied to this reporting were disputed.",
+        "evidence": [
+          {
+            "label": "Court Context",
+            "val": "Negotiated Non-Prosecution",
+            "link": "https://www.miamiherald.com/news/local/crime/article219494960.html"
+          }
+        ]
+      }
+    ]
   },
   "kevin_spacey": {
-    names: ["kevin spacey", "spacey"],
-    corporate: [],
-    epstein: {"type": "flight", "icon": "\u2708\ufe0f", "count": "Trip", "summary": "Africa Trip (2002)", "evidence": [{"label": "Flight Log", "val": "Africa Tour w/ Clinton", "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"}]}
+    "displayName": "Kevin Spacey",
+    "names": [
+      "kevin spacey"
+    ],
+    "overview": "Kevin Spacey is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Flight-log reporting",
+        "category": "Secondary reporting",
+        "icon": "✈️",
+        "summary": "Coverage tied him to an Africa trip discussed in Epstein flight-log reporting.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Reporting on shared travel should not be treated as proof of criminal conduct.",
+        "evidence": [
+          {
+            "label": "Flight Log",
+            "val": "Africa Tour w/ Clinton",
+            "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"
+          }
+        ]
+      }
+    ]
   },
   "chris_tucker": {
-    names: ["chris tucker", "tucker"],
-    corporate: [],
-    epstein: {"type": "flight", "icon": "\u2708\ufe0f", "count": "Trip", "summary": "Africa Trip (2002)", "evidence": [{"label": "Flight Log", "val": "Africa Tour w/ Clinton", "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"}]}
+    "displayName": "Chris Tucker",
+    "names": [
+      "chris tucker"
+    ],
+    "overview": "Chris Tucker is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Flight-log reporting",
+        "category": "Secondary reporting",
+        "icon": "✈️",
+        "summary": "Coverage tied him to an Africa trip discussed in Epstein flight-log reporting.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Reporting on shared travel should not be treated as proof of criminal conduct.",
+        "evidence": [
+          {
+            "label": "Flight Log",
+            "val": "Africa Tour w/ Clinton",
+            "link": "https://gawker.com/flight-logs-put-clinton-spacey-together-on-epsteins-p-1681387321"
+          }
+        ]
+      }
+    ]
   },
   "larry_summers": {
-    names: ["larry summers", "summers"],
-    corporate: [],
-    epstein: {"type": "associate", "icon": "\ud83e\udd1d", "count": "Close", "summary": "Harvard Connection", "evidence": [{"label": "Funding", "val": "Epstein funded Harvard work", "link": "https://www.thecrimson.com/article/2003/6/5/summers-defends-funding-from-donor-university/"}]}
+    "displayName": "Larry Summers",
+    "names": [
+      "larry summers"
+    ],
+    "overview": "Larry Summers is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Funding context",
+        "category": "Institutional reporting",
+        "icon": "🤝",
+        "summary": "Public reporting covers Epstein funding and Harvard-related context.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Institutional funding context still needs careful reading and timeline review.",
+        "evidence": [
+          {
+            "label": "Funding",
+            "val": "Epstein funded Harvard work",
+            "link": "https://www.thecrimson.com/article/2003/6/5/summers-defends-funding-from-donor-university/"
+          }
+        ]
+      }
+    ]
   },
   "woody_allen": {
-    names: ["woody allen", "allen"],
-    corporate: [],
-    epstein: {"type": "social", "icon": "\ud83c\udf77", "count": "Dinner", "summary": "Dinner at Mansion (2010)", "evidence": [{"label": "Calendar", "val": "Scheduled Dinner", "link": "https://www.nytimes.com/2019/08/29/nyregion/jeffrey-epstein-social-contacts.html"}]}
-  },
+    "displayName": "Woody Allen",
+    "names": [
+      "woody allen"
+    ],
+    "overview": "Woody Allen is included in the prototype public-record context index.",
+    "reviewedOn": "2026-04-20",
+    "donorSummary": null,
+    "notes": [
+      "Review the linked source packet before drawing broader conclusions."
+    ],
+    "donorSectors": [],
+    "records": [
+      {
+        "label": "Calendar reporting",
+        "category": "Secondary reporting",
+        "icon": "🍷",
+        "summary": "News reporting described calendar entries and social contact references.",
+        "sourceTier": "Secondary reporting",
+        "confidence": "reported",
+        "reviewedOn": "2026-04-20",
+        "disputeNote": "Calendar or contact references alone do not establish wrongdoing.",
+        "evidence": [
+          {
+            "label": "Calendar",
+            "val": "Scheduled Dinner",
+            "link": "https://www.nytimes.com/2019/08/29/nyregion/jeffrey-epstein-social-contacts.html"
+          }
+        ]
+      }
+    ]
+  }
 };
